@@ -1,0 +1,305 @@
+# Faction presets for the Settings window (Your faction tab). One block per preset:
+#   preset <id> <name in the list>
+#   kind <id> full|looks|gameplay       (3.0; without it: full)
+#   note <id> <text shown under the list>
+#   set <id> <setting> = <value>        an outfit list can be pack:<pack id> = that look's outfits (up to 10)
+#   picture <id> <outfit or pack:<pack id>>   the picture next to the list (without one: the preset's crew look, else the plain 580s)
+# full: sets the names, every ally tick, car, outfit list, symbol, the police patrols and the crew / enemy patrols;
+#   anything it doesn't list goes to normal.
+# looks: only outfits, cars and symbol (anything of those it doesn't list goes to normal); allies and patrols stay;
+#   the names only change if it lists them.
+# gameplay: only ally ticks, the police patrols and the crew / enemy patrols (same rule); looks stay; names only if listed.
+# Health, weapons, designs, behaviour and radar are never touched by a preset.
+# enemy_patrol_faction: 0 Bratva, 1 Tezcas, 2 Sons of Ragnarok, 3 Auntie Shu Boys, 4 Prime 8, 5 Umeni, 6 police, 7 FBI, 8 580s.
+
+preset classic Classic 580s crew
+note classic Just the 580s on your side, in their own gang look and their own car. (The mod's normal DedSec gear: Back to normal, or the Hacker presets.)
+set classic patch_faction_580s = on
+set classic patch_outfit_pack = the_580s
+
+preset hackers Hacker cell
+note hackers Just the 580s, dressed as DedSec members and protesters, rolling up in the DedSec Vessel.
+set hackers crew_member_name = DedSec Hacker
+set hackers patch_faction_580s = on
+set hackers patch_outfit_male = pack:dedsec_members
+set hackers patch_outfit_female = pack:protesters
+set hackers patch_car_580s = vessel
+
+preset militia DedSec militia
+note militia The 580s, the Tezcas and the Auntie Shu Boys all join DedSec. Everyone wears DedSec gear and drives DedSec cars and ctOS vans.
+set militia crew_member_name = DedSec Militia
+set militia patch_faction_580s = on
+set militia patch_faction_tezcas = on
+set militia patch_faction_shuboys = on
+set militia patch_outfit_pack = dedsec_members
+set militia patch_outfit_tezcas_male = pack:dedsec_members
+set militia patch_outfit_tezcas_female = pack:dedsec_members
+set militia patch_outfit_shuboys_male = pack:dedsec_members
+set militia patch_outfit_shuboys_female = pack:dedsec_members
+set militia patch_car_580s = dedsecmuscle
+set militia patch_car_tezcas = ctosvan
+set militia patch_car_shuboys = dedsecmuscle
+
+preset rogue_cops Rogue cops
+note rogue_cops The police and the FBI are on your side, and your crew dress as cops and drive cruisers. Wanted levels probably stop being a threat.
+set rogue_cops crew_name = Rogue Unit
+set rogue_cops crew_member_name = Rogue Officer
+set rogue_cops patch_faction_580s = on
+set rogue_cops patch_faction_police = on
+set rogue_cops patch_faction_fbi = on
+set rogue_cops patch_outfit_pack = cops
+set rogue_cops patch_car_580s = policecar
+
+preset bratva Bratva takeover
+note bratva Bratva turf is yours. Your crew dress as Bratva and drive Bratva muscle cars; the Bratva themselves roll in luxury cars.
+set bratva crew_name = Bratva
+set bratva crew_member_name = Bratva Soldier
+set bratva patch_faction_580s = on
+set bratva patch_faction_bratva = on
+set bratva patch_outfit_pack = bratva
+set bratva patch_car_580s = bratvacar
+set bratva patch_car_bratva = luxury
+
+preset bikers Biker gang
+note bikers The Sons of Ragnarok ride with you. Your crew dress as bikers and ride Ragnarok motorbikes.
+set bikers crew_name = Sons of Ragnarok
+set bikers crew_member_name = Ragnarok Biker
+set bikers patch_faction_580s = on
+set bikers patch_faction_ragnarok = on
+set bikers patch_outfit_pack = ragnarok
+set bikers patch_car_580s = ragnarokbike
+
+preset private_army Private army
+note private_army Umeni's guards work for you. Your crew wear Umeni gear and drive armoured vans; the Umeni guards bring MRAPs.
+set private_army crew_name = Private Army
+set private_army crew_member_name = Contractor
+set private_army patch_faction_580s = on
+set private_army patch_faction_umeni = on
+set private_army patch_outfit_pack = umeni
+set private_army patch_car_580s = armoured
+set private_army patch_car_umeni = mrap
+
+preset alliance Street alliance
+note alliance Every gang joins up: the 580s, Tezcas, Sons of Ragnarok, Bratva, Auntie Shu Boys and Prime 8. Each keeps its own look and cars.
+picture alliance pack:tezcas
+set alliance crew_name = The Alliance
+set alliance crew_member_name = Alliance Member
+set alliance patch_faction_580s = on
+set alliance patch_outfit_pack = the_580s
+set alliance patch_faction_tezcas = on
+set alliance patch_faction_ragnarok = on
+set alliance patch_faction_bratva = on
+set alliance patch_faction_shuboys = on
+set alliance patch_faction_prime8 = on
+
+preset whole_city The whole city
+note whole_city Every faction is on your side, the police and FBI too. Each keeps its own look and cars. Story missions with these factions will act odd, so switch back before them.
+picture whole_city pack:cops
+set whole_city crew_member_name = DedSec Ally
+set whole_city patch_faction_580s = on
+set whole_city patch_outfit_pack = the_580s
+set whole_city patch_faction_tezcas = on
+set whole_city patch_faction_ragnarok = on
+set whole_city patch_faction_bratva = on
+set whole_city patch_faction_shuboys = on
+set whole_city patch_faction_prime8 = on
+set whole_city patch_faction_umeni = on
+set whole_city patch_faction_police = on
+set whole_city patch_faction_fbi = on
+# 2.0: symbols and patrols for the presets (a preset that doesn't list them puts them back to normal)
+set hackers patch_symbol_580s = hck_circuit
+set militia patch_symbol_580s = mil_beret
+set militia patch_patrol_sf = 580s
+set militia patch_patrol_oak = tezcas
+set rogue_cops patch_symbol_580s = hck_barcode
+set bratva patch_symbol_580s = crm_crowncoin
+set bikers patch_symbol_580s = skl_horned
+set bikers patch_patrol_oak = ragnarok
+set private_army patch_symbol_580s = pmc_shield
+set private_army patch_patrol_sf = umeni
+set private_army patch_patrol_oak = umeni
+set alliance patch_symbol_580s = reb_fist
+set alliance patch_patrol_sf = 580s
+set alliance patch_patrol_oak = shuboys
+set whole_city patch_symbol_580s = reb_star
+# 3.0: full presets with crew / enemy patrols
+preset turf_war Turf war
+note turf_war The 580s and the Tezcas hold the Mission together in the 580s' own look and cars. Your patrols cruise the streets and call backup in fights, while Bratva cars hunt for you.
+set turf_war crew_name = The Mission
+set turf_war crew_member_name = Mission Soldier
+set turf_war patch_faction_580s = on
+set turf_war patch_faction_tezcas = on
+set turf_war patch_outfit_pack = the_580s
+set turf_war patch_car_580s = 580scar
+set turf_war patch_symbol_580s = reb_fault
+set turf_war patch_patrol_sf = 580s
+set turf_war crew_patrols = true
+set turf_war crew_patrol_every = 60
+set turf_war crew_patrol_max = 2
+set turf_war crew_patrol_backup = true
+set turf_war enemy_patrols = true
+set turf_war enemy_patrol_faction = 0
+set turf_war enemy_patrol_every = 90
+set turf_war enemy_patrol_max = 1
+set turf_war enemy_patrol_backup = true
+
+preset under_siege Under siege
+note under_siege Just your DedSec crew against the Sons of Ragnarok: biker patrols roam the city looking for you and call their gang when they find you. Your own patrols call backup too.
+set under_siege crew_name = DedSec
+set under_siege crew_member_name = DedSec Defender
+set under_siege patch_faction_580s = on
+set under_siege patch_outfit_pack = dedsec_members
+set under_siege patch_car_580s = dedsecmuscle
+set under_siege patch_symbol_580s = hck_eye
+set under_siege crew_patrols = true
+set under_siege crew_patrol_every = 45
+set under_siege crew_patrol_max = 2
+set under_siege crew_patrol_backup = true
+set under_siege enemy_patrols = true
+set under_siege enemy_patrol_faction = 2
+set under_siege enemy_patrol_every = 60
+set under_siege enemy_patrol_max = 2
+set under_siege enemy_patrol_backup = true
+
+# 3.0: looks only (outfits, cars, symbol; your allies, patrols and names stay)
+preset look_580s Looks: Plain 580s
+kind look_580s looks
+note look_580s Your crew back in the 580s' own gang look, with their own car and the normal symbol. Only the looks change: your allies, patrols and names stay.
+set look_580s patch_outfit_pack = the_580s
+
+preset look_cops Looks: Cop disguise
+kind look_cops looks
+note look_cops Your crew dress as SFPD officers and drive police cruisers. Only the looks change: your allies, patrols and names stay as they are.
+set look_cops patch_outfit_pack = cops
+set look_cops patch_car_580s = policecar
+set look_cops patch_symbol_580s = hck_barcode
+
+preset look_hackers Looks: Hacker crew
+kind look_hackers looks
+note look_hackers DedSec members and protesters rolling up in the DedSec Vessel, with a circuit symbol. Only the looks change.
+set look_hackers patch_outfit_male = pack:dedsec_members
+set look_hackers patch_outfit_female = pack:protesters
+set look_hackers patch_car_580s = vessel
+set look_hackers patch_symbol_580s = hck_circuit
+
+preset look_bratva Looks: Bratva style
+kind look_bratva looks
+note look_bratva Your crew wear Bratva suits and drive Bratva muscle cars, under a crown-and-coin symbol. Only the looks change.
+set look_bratva patch_outfit_pack = bratva
+set look_bratva patch_car_580s = bratvacar
+set look_bratva patch_symbol_580s = crm_crowncoin
+
+preset look_bikers Looks: Biker gang
+kind look_bikers looks
+note look_bikers Leather, beards and Ragnarok motorbikes, under a horned skull. Only the looks change.
+set look_bikers patch_outfit_pack = ragnarok
+set look_bikers patch_car_580s = ragnarokbike
+set look_bikers patch_symbol_580s = skl_horned
+
+preset look_pmc Looks: Private military
+kind look_pmc looks
+note look_pmc Umeni security gear and armoured vans, under a shield. Only the looks change.
+set look_pmc patch_outfit_pack = umeni
+set look_pmc patch_car_580s = armoured
+set look_pmc patch_symbol_580s = pmc_shield
+
+preset look_feds Looks: Federal agents
+kind look_feds looks
+note look_feds Undercover FBI outfits and black SUVs, under a tie symbol. Only the looks change.
+set look_feds patch_outfit_pack = fbi
+set look_feds patch_car_580s = fbisuv
+set look_feds patch_symbol_580s = con_tie
+
+preset look_civilians Looks: Undercover civilians
+kind look_civilians looks
+note look_civilians Your crew blend in as everyday San Francisco people and drive taxis, under a mask symbol. Only the looks change.
+set look_civilians patch_outfit_pack = sf_civilians
+set look_civilians patch_car_580s = taxi
+set look_civilians patch_symbol_580s = con_mask
+
+# 3.0: gameplay only (allies, police patrols, crew / enemy patrols; your looks and names stay)
+preset play_crew Gameplay: Just the crew
+kind play_crew gameplay
+note play_crew Only the 580s are on your side, the city's patrols are police, and no extra patrols come. The game's normal balance. Your looks stay.
+set play_crew patch_faction_580s = on
+
+preset play_patrols Gameplay: Crew patrols
+kind play_patrols gameplay
+note play_patrols Just the 580s, plus a crew car through your area every minute or so (up to 2), calling backup when a fight starts near them. Your looks stay.
+picture play_patrols pack:the_580s
+set play_patrols patch_faction_580s = on
+set play_patrols crew_patrols = true
+set play_patrols crew_patrol_every = 60
+set play_patrols crew_patrol_max = 2
+set play_patrols crew_patrol_backup = true
+
+preset play_city Gameplay: Your city
+kind play_city gameplay
+note play_city The 580s, Tezcas and Auntie Shu Boys are on your side, your crew drive the city's patrol cars in San Francisco and Oakland, and extra crew patrols come every 30 seconds (up to 3) and call backup. Your looks stay.
+picture play_city pack:the_580s
+set play_city patch_faction_580s = on
+set play_city patch_faction_tezcas = on
+set play_city patch_faction_shuboys = on
+set play_city patch_patrol_sf = 580s
+set play_city patch_patrol_oak = 580s
+set play_city crew_patrols = true
+set play_city crew_patrol_every = 30
+set play_city crew_patrol_max = 3
+set play_city crew_patrol_backup = true
+
+preset play_gangwar Gameplay: Gang war
+kind play_gangwar gameplay
+note play_gangwar Your crew patrols against Bratva patrols, every minute each (up to 2), and both sides call backup in waves when they clash. Your looks stay.
+picture play_gangwar pack:bratva
+set play_gangwar patch_faction_580s = on
+set play_gangwar crew_patrols = true
+set play_gangwar crew_patrol_every = 60
+set play_gangwar crew_patrol_max = 2
+set play_gangwar crew_patrol_backup = true
+set play_gangwar enemy_patrols = true
+set play_gangwar enemy_patrol_faction = 0
+set play_gangwar enemy_patrol_every = 60
+set play_gangwar enemy_patrol_max = 2
+set play_gangwar enemy_patrol_backup = true
+
+preset play_hunted Gameplay: Hunted
+kind play_hunted gameplay
+note play_hunted No crew patrols to help: Sons of Ragnarok cars hunt for you every 45 seconds (up to 2) and call their whole gang when they find you. Your looks stay.
+picture play_hunted pack:ragnarok
+set play_hunted patch_faction_580s = on
+set play_hunted enemy_patrols = true
+set play_hunted enemy_patrol_faction = 2
+set play_hunted enemy_patrol_every = 45
+set play_hunted enemy_patrol_max = 2
+set play_hunted enemy_patrol_backup = true
+
+preset play_chaos Gameplay: Total chaos
+kind play_chaos gameplay
+note play_chaos Crew patrols every 20 seconds, Tezcas patrols every 30 (up to 3 each), both calling backup in waves, and the city's own patrol cars driven by the Bratva and the Sons of Ragnarok. Lots of shooting. Your looks stay.
+picture play_chaos pack:tezcas
+set play_chaos patch_faction_580s = on
+set play_chaos patch_patrol_sf = bratva
+set play_chaos patch_patrol_oak = ragnarok
+set play_chaos crew_patrols = true
+set play_chaos crew_patrol_every = 20
+set play_chaos crew_patrol_max = 3
+set play_chaos crew_patrol_backup = true
+set play_chaos enemy_patrols = true
+set play_chaos enemy_patrol_faction = 1
+set play_chaos enemy_patrol_every = 30
+set play_chaos enemy_patrol_max = 3
+set play_chaos enemy_patrol_backup = true
+
+preset play_alliance Gameplay: Every gang on your side
+kind play_alliance gameplay
+note play_alliance The 580s, Tezcas, Sons of Ragnarok, Bratva, Auntie Shu Boys and Prime 8 are all on your side, with crew patrols every minute (up to 2). The police and FBI stay against you. Your looks stay.
+picture play_alliance pack:tezcas
+set play_alliance patch_faction_580s = on
+set play_alliance patch_faction_tezcas = on
+set play_alliance patch_faction_ragnarok = on
+set play_alliance patch_faction_bratva = on
+set play_alliance patch_faction_shuboys = on
+set play_alliance patch_faction_prime8 = on
+set play_alliance crew_patrols = true
+set play_alliance crew_patrol_every = 60
+set play_alliance crew_patrol_max = 2

@@ -1,0 +1,50 @@
+# DedSec Crew faction symbols: symbol <id> <group> <name>. Pictures: symbols\<id>_48.png (gang pop-ups) and _24.png (phone).
+# All made up for this mod (no real group's logo).
+symbol pmc_shield PMC Chevron shield
+symbol pmc_talon PMC Talon claws
+symbol pmc_rook PMC Rook tower
+symbol pmc_crosshair PMC Crosshair hex
+symbol pmc_wings PMC Winged disc
+symbol mil_rifles Militia Crossed rifles
+symbol mil_bridge Militia Bridge tower
+symbol mil_mountain Militia Mountain blade
+symbol mil_wreath Militia IX wreath
+symbol mil_beret Militia Beret badge
+symbol reb_fault Rebels Fault line
+symbol reb_fist Rebels Raised fist
+symbol reb_sundown Rebels Sundown
+symbol reb_chain Rebels Broken chain
+symbol reb_torch Rebels Torch
+symbol reb_star Rebels Ringed star
+symbol skl_crowned Skull_gangs Crowned skull
+symbol skl_jaw Skull_gangs Iron jaw skull
+symbol skl_stitch Skull_gangs Stitched skull
+symbol skl_bones Skull_gangs Skull and bones
+symbol skl_horned Skull_gangs Horned skull
+symbol crm_dollar Crime Dollar coin
+symbol crm_spade Crime Spade
+symbol crm_diamond Crime Diamond
+symbol crm_crowncoin Crime Crown and coin
+symbol crm_rosedagger Crime Dagger and heart
+symbol con_envelope Contractors Sealed contract
+symbol con_feecoin Contractors Fee coin
+symbol con_hourglass Contractors Hourglass
+symbol con_scope Contractors Marked target
+symbol con_mask Contractors Blank mask
+symbol con_tie Contractors Black tie
+symbol con_key Contractors Skeleton key
+symbol cel_bomb Militant_cells Bomb
+symbol cel_gasmask Militant_cells Gas mask
+symbol cel_wolf Militant_cells Wolf eyes
+symbol cel_grenade Militant_cells Grenade
+symbol cel_crosshairskull Militant_cells Target skull
+symbol hck_null Hackers_&_cults Null
+symbol hck_wave Hackers_&_cults Static wave
+symbol hck_eye Hackers_&_cults Signal eye
+symbol hck_barcode Hackers_&_cults Barcode badge
+symbol hck_circuit Hackers_&_cults Circuit skull
+symbol oth_swords Other Crossed swords
+symbol oth_anchor Other Anchor
+symbol oth_flame Other Flame
+symbol oth_bolt Other Lightning
+symbol oth_snake Other Coiled snake

@@ -1,0 +1,318 @@
+# DEDSEC CREW SETTINGS
+# Easiest way to change all of this: the DedSec Crew Settings Tool that comes with the mod has a window for it.
+# By hand: change a value, save this file, then restart the game.
+# The CREW NAME, KEYS, CREW HEALTH, CREW WEAPONS, CREW OUTFITS and ALLY FACTIONS parts also need the settings tool.
+# Without it, those parts do nothing, apart from the crew name in the mod's own pop-ups.
+# Lines starting with # are notes. If a line is wrong, the game just uses the normal value.
+# This file goes in the main game folder (the one with bin and data_win64 in it).
+# In brackets: the lowest and highest allowed values. true/false can also be on/off or yes/no.
+
+
+# ----- CREW NAME (needs the settings tool) -----
+# After changing these, close the game and run "Apply DedSec Crew Settings.bat".
+# crew_name is used in pop-ups, like "DedSec are defending you" and "DedSec are in conflict with...".
+# crew_member_name is what your phone shows when you profile a crew member.
+# Up to 40 letters. Plain English letters, numbers and common symbols only.
+crew_name = DedSec
+crew_member_name = DedSec Member
+
+
+# ----- CALLING THE CREW (F2 / F3, or your own keys - see KEYS below) -----
+
+# How far away, in metres, the person you call the crew on can be. (10 to 500)
+aim_range = 150
+
+# How close to the crosshair, in screen pixels, someone must be to get picked. (10 to 400)
+aim_radius_px = 90
+
+# How long, in seconds, local crew keep treating the person you called on as an enemy. (5 to 600)
+call_target_seconds = 90
+
+
+# ----- LOCAL CREW (the crew standing around the city) -----
+
+# true = local crew help out. false = leave them alone (F2 / F3 calls still work).
+locals = true
+
+# How far around you, in metres, the local crew are looked after. (20 to 300)
+# The game only has people near you, so a bigger number may do nothing.
+range = 120
+
+# How close, in metres, local crew must be to a fight to join in. (5 to 300)
+# They also have to be inside "range" above.
+alert_radius = 100
+
+# How close to a fighting crew member, in metres, someone in combat counts as an enemy. (5 to 200)
+enemy_radius = 40
+
+# Seconds before a local who still isn't fighting gets told again. (1 to 60)
+retarget = 5
+
+# Seconds without crew fighting before locals calm down. (5 to 300)
+calm_after = 20
+
+# true = show "DedSec have engaged combat" when a fight starts.
+engage_notice = true
+
+
+# ----- DEFENDING YOU -----
+
+# true = local crew go for whoever is hurting you.
+defend = true
+
+# How close to you, in metres, someone in combat counts as your attacker. (5 to 200)
+defend_radius = 40
+
+# How long, in seconds, crew keep defending you after you last lost health. (1 to 120)
+defend_seconds = 15
+
+# true = show "DedSec are defending you".
+defend_notice = true
+
+
+# ----- CREW BASES -----
+
+# true = show "Entering DedSec territory" when you walk into one of your crew's bases
+# (the red restricted areas the 580s used to hold).
+base_notice = true
+
+
+# ----- CREW PATROLS -----
+
+# true = now and then a crew car drives through wherever you are, sent the same way as your call key
+# (the faction it calls). It drives in, looks around, drives off and the game cleans it up later. Sometimes no
+# car comes; then it tries again. Paused for 2 minutes after you call the crew, and while they fight or defend you.
+crew_patrols = false
+
+# How often a patrol comes, in seconds. (10 to 600)
+crew_patrol_every = 60
+
+# How many patrol cars can be out at once. (1 to 5)
+crew_patrol_max = 2
+
+# true = show "DedSec patrol in the area" when one comes.
+crew_patrol_notice = true
+
+# true = patrols call for backup: when your crew fight or defend you near a patrol car, your crew are called in on
+# the closest enemy in waves (2, then 4, then 6...), like your waves key (patrol cars don't join fights themselves).
+# At most once a minute.
+crew_patrol_backup = false
+
+
+# ----- ENEMY PATROLS -----
+
+# true = now and then a car of the faction below drives through wherever you are, the same way as crew patrols.
+# A faction you didn't tick as an ally = enemies: they drive in calmly and fight you when they see you.
+enemy_patrols = false
+
+# Which faction: 0 Bratva, 1 Tezcas, 2 Sons of Ragnarok, 3 Auntie Shu Boys, 4 Prime 8, 5 Umeni, 6 police, 7 FBI,
+# 8 the 580s (the name works too, for example: enemy_patrol_faction = tezcas).
+enemy_patrol_faction = 0
+
+# How often an enemy patrol comes, in seconds. (10 to 600)
+enemy_patrol_every = 120
+
+# How many enemy patrol cars can be out at once. (1 to 5)
+enemy_patrol_max = 1
+
+# true = show "The Bratva are patrolling nearby" when one comes (your pop-up name for them, if you renamed them).
+enemy_patrol_notice = true
+
+# true = an enemy patrol that attacks you calls its whole faction in on you, in waves (a real gang chase - lots of chaos).
+# At most once a minute; never for a faction you ticked as an ally.
+enemy_patrol_backup = false
+
+
+# ----- KEYS (these need the settings tool) -----
+# The game reads the keys from the scripts' manifest.json files; the settings tool writes them there.
+# After changing these, close the game and run "Apply DedSec Crew Settings.bat" (or use the window's Keys tab).
+# Allowed: F1 to F12, Insert, Delete, Home, End, Prior (Page Up), Next (Page Down), Numpad0 to Numpad9,
+# and the number pad's Multiply, Add, Subtract, Divide, Decimal. Pick a key no other mod uses.
+# In this version switching factions is on F5, because WATCH_DOGS 2 Extended's trainer opens with F4.
+patch_key_call_crew = F2
+patch_key_call_waves = F3
+patch_key_switch_ally = F5
+patch_key_show_help = Home
+patch_key_radar_outline = F7
+patch_key_radar_toggle = F8
+patch_key_radar_scale = F9
+patch_key_radar_rect = F10
+patch_key_radar_walls = F11
+
+# true = once the game has loaded, a pop-up shows your keys ("DedSec ready: F2 call, F3 waves").
+# This one needs no tool, just a restart of the game.
+welcome_notice = true
+# true = two pages of the game's Help (pause menu) become DedSec Crew pages: your faction, allies, keys and
+# patrols (they replace "Factions: Criminals" and "Enemy Reinforcement Calls"), and 7 loading screen tips (the online /
+# Ubisoft Club ones) become DedSec Crew tips. false = the game's own pages and tips.
+# Needs the Settings Tool: close the game, then Save and apply.
+patch_help_pages = true
+
+
+# ----- RADAR (the dots and outlines on your crew) -----
+
+# YOUR GAME RESOLUTION. If the dots still aren't over heads in game, press F9.
+radar_screen_width = 1920
+radar_screen_height = 1080
+
+# How far away, in metres, crew get marked. (20 to 300)
+radar_range = 120
+
+# true = dot above crew heads.
+radar_dot = true
+
+# Dot size in pixels when they're close. (3 to 20)
+radar_dot_size = 7
+
+# Dot colour, each one 0 to 255. Dots still turn orange and red when crew are hurt.
+radar_dot_red = 70
+radar_dot_green = 230
+radar_dot_blue = 90
+
+# true = outline around crew when the game starts. (F7 switches it in game.)
+radar_outline = true
+
+# Outline colour: 0 white, 1 yellow, 2 red, 3 blue, 4 green, 5 purple, 6 orange, 7 teal
+radar_outline_color = 4
+
+# true = hide dots behind walls. (F11 switches it in game.)
+radar_hide_behind_walls = true
+
+
+# ----- CREW HEALTH (these need the settings tool) -----
+# After changing anything here, close the game and run "Apply DedSec Crew Settings.bat".
+# All of these go from 1 to 100000. A very high number makes that type close to unkillable.
+
+# Regular gunmen. Normal value 60.
+patch_health_gunman = 60
+
+# Gunmen in armour. Normal value 60.
+patch_health_gunman_armor = 60
+
+# Marksmen. Normal value 100.
+patch_health_marksman = 100
+
+# Jammers. Normal value 200.
+patch_health_jammer = 200
+
+# Grenadiers. Normal value 400.
+patch_health_grenadier = 400
+
+# Enforcers, the big guys. Normal value 1000.
+patch_health_enforcer = 1000
+
+
+# ----- CREW WEAPONS (these need the settings tool) -----
+# After changing anything here, close the game and run "Apply DedSec Crew Settings.bat".
+# "normal" keeps what that type normally carries.
+# All the weapon names are in "DedSec Crew Weapon List.txt", which comes with the settings tool.
+# The for Extended version has more guns.
+# Some weapons come with extras like grenades, mines or a sidearm. The list says which.
+
+# Gunmen come in 3 kinds, so you can give them 3 different weapons or the same one.
+# Normally a rifle (1), an SMG (2) and a shotgun (3).
+patch_gun_gunman_1 = normal
+patch_gun_gunman_2 = normal
+patch_gun_gunman_3 = normal
+
+# Jammers come in 2 kinds. Normally a rifle (1) and an SMG (2).
+patch_gun_jammer_1 = normal
+patch_gun_jammer_2 = normal
+
+# Marksmen. Normally a sniper rifle.
+patch_gun_marksman = normal
+
+# Enforcers come in 3 kinds. Normally a rifle (1), a shotgun (2) and an SMG (3).
+patch_gun_enforcer_1 = normal
+patch_gun_enforcer_2 = normal
+patch_gun_enforcer_3 = normal
+
+# Grenadiers. Normally a grenade launcher.
+patch_gun_grenadier = normal
+
+
+# ----- CREW OUTFITS (these need the settings tool) -----
+# After changing anything here, close the game and run "Apply DedSec Crew Settings.bat".
+# Crew stay crew whatever they wear: they keep their radar dot and fight on your side.
+
+# The easy way: pick one pack, and it covers men and women. "normal" keeps the crew's own outfits.
+# cops, armored_cops, elite_cops, oakland_cops, corrupt_cops, fbi, umeni, afi, bodyguards, prime_eight,
+# tezcas, auntie_shu, bratva, ragnarok, the_580s, dedsec_members, protesters, sf_civilians, oakland_civilians
+patch_outfit_pack = normal
+
+# Or make your own mix. These two lines win over the pack.
+# Every outfit name is in "DedSec Crew Outfit List.txt", which comes with the settings tool.
+# Use up to 10, with a comma between them and no spaces. Each crew member gets one at random.
+# Example: patch_outfit_male = W2CH_MOD_fac_police.SFPD.Gunman_M_01,W2CH_MOD_fac_police.SFPD.Gunman_M_02
+patch_outfit_male = normal
+patch_outfit_female = normal
+
+
+# ----- ALLY FACTIONS (these need the settings tool) -----
+# Which factions are on your side. Their turf becomes yours: the people who spawn there fight for you, get the
+# crew dot and outline and never turn on you. on or off. Normal: only the 580s (your crew).
+# Story missions: regular enemies from a faction you turned on will probably be friendly in that faction's
+# missions - turn it off before those. Your health and weapons above can go to them too (patch_allies_crew_stats).
+# F2 / F3 call the 580s while they're on, otherwise the first one that's on (in this order). In game, F5 switches.
+patch_faction_580s = normal
+patch_faction_tezcas = normal
+patch_faction_ragnarok = normal
+patch_faction_bratva = normal
+patch_faction_shuboys = normal
+patch_faction_prime8 = normal
+patch_faction_umeni = normal
+patch_faction_police = normal
+patch_faction_fbi = normal
+
+# One faction. patch_allies_crew_name: on = every faction that's on shows crew_member_name and the DedSec hood
+# on your phone, like your crew (off = their own). patch_allies_crew_stats: on = the health and weapon values you
+# changed above also go to the same types (gunmen, enforcers...) of every faction that's on. Their Elite units keep
+# their own. Normal: crew_name on, crew_stats off.
+patch_allies_crew_name = on
+patch_allies_crew_stats = off
+
+# Dress another faction (same rules as patch_outfit_male above; normal = their own gear).
+# patch_outfit_<faction>_male / _female, for tezcas, ragnarok, bratva, shuboys, prime8, umeni, police, fbi.
+# Ragnarok, Bratva and Auntie Shu Boys have no women in the game, so they only have a _male line.
+# Example: patch_outfit_bratva_male = W2CH_MOD_fac_police.SFPD.Gunman_M_01
+
+# Their cars (green map icon while on your side): own = their own cars, or one of: vessel, dedsecmuscle, ctosvan,
+# policecar, policesuv, swatvan, fbisuv, mrap, armoured, bratvacar, lowrider, shuboyscar, ragnarokcar, ragnarokbike,
+# prime8van, umenicar, 580scar, 580svan, suv, jeep, pickup, luxury, sports, supercar, muscle, taxi, limo, boxvan,
+# minivan, motorbike. Example: patch_car_bratva = policecar
+patch_car_580s = own
+patch_car_tezcas = own
+patch_car_ragnarok = own
+patch_car_bratva = own
+patch_car_shuboys = own
+patch_car_prime8 = own
+patch_car_umeni = own
+patch_car_police = own
+patch_car_fbi = own
+
+
+# ----- FACTION EDITOR (these need the settings tool) -----
+# Change any faction, on your side or not. The window's Factions tab is the easy way. Missing lines = normal.
+# patch_fname_<faction> = what your phone shows on them (up to 24 letters), for tezcas, ragnarok, bratva, shuboys,
+#   prime8, umeni, police, fbi. Example: patch_fname_bratva = Russian Mob
+# patch_fhealth_<faction>_<type> = their health (1 to 100000). Types: gunman, gunman_armor, marksman, jammer,
+#   grenadier, enforcer, elite (police on Extended also enforcerlight, enforcerheavy). Not every faction has every type.
+#   Example: patch_fhealth_police_elite = 5000
+# patch_fgun_<faction>_<slot> = their weapon (names in "DedSec Crew Weapon List.txt"). Slots: gunman_1, gunman_2,
+#   gunman_3, jammer_1, jammer_2, marksman, enforcer_1, enforcer_2, enforcer_3, grenadier, elite.
+#   Example: patch_fgun_bratva_gunman_1 = ak47
+# These win over patch_allies_crew_stats for that faction. The first time a faction gets a phone name, the tool keeps
+# a copy of your normal game text in the DedSecCrew_backup folder, so the names can always be put back.
+
+# ----- SYMBOLS, POP-UP NAMES AND PATROLS (2.0; these need the settings tool) -----
+# patch_symbol_<faction> = a symbol from the window's Symbol picker (ids in the settings tool's settings_data\symbols.txt)
+#   for 580s (your crew; normal = the DedSec hood), tezcas, ragnarok, bratva, shuboys, prime8, umeni, police, fbi.
+#   It shows on your phone and in the gang pop-ups. Example: patch_symbol_580s = pmc_shield
+# patch_popup_<faction> = their name in the gang pop-ups (up to 24 letters), like "Russian Mob have engaged you in
+#   combat". Your crew's is crew_name. Example: patch_popup_bratva = Russian Mob
+# patch_patrol_sf / patch_patrol_oak = who drives the police patrols (the cars that cruise the streets) in San Francisco
+#   / Oakland: normal (the police) or 580s, tezcas, ragnarok, bratva, shuboys, prime8, umeni, fbi. A faction on your
+#   side = friendly patrols with green icons; one you didn't tick = enemy patrols. Police chases stay police.
+patch_symbol_580s = normal
+patch_patrol_sf = normal
+patch_patrol_oak = normal

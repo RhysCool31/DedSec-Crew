@@ -1,0 +1,13 @@
+{
+	"name": "DedSec Crew",
+	"author": "DedSec Crew",
+	"version": "3.0",
+
+	"entrypoint": "main.lua",
+	"keyBinds": {
+		"call_crew": "F2",
+		"call_waves": "F3",
+		"switch_ally": "F4",
+		"show_help": "Home"
+	}
+}
